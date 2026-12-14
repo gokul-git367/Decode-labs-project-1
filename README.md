@@ -28,7 +28,6 @@ Intern/
 ├── outputs/
 │   ├── data/                     # reports + cleaned / model-ready CSVs
 │   └── figures/                  # PNG charts
-├── explain/                      # line-by-line explanation of every script (start at 00_START_HERE.md)
 ├── requirements.txt
 └── README.md
 ```
@@ -123,9 +122,6 @@ KNN is better and keeps the spread of the data (mean/median shrink it). **Caveat
 - The dataset looks synthetic: dates and categories are close to random, so the engineered features show almost no correlation with `TotalPrice`. The pipeline is sound; the features are not claimed to be strong predictors.
 - Capping `TotalPrice` breaks `TotalPrice = Quantity × UnitPrice` for the 8 capped rows (inherent to winsorization).
 - **Feast** (feature store, point-in-time joins) is described in the slides but not implemented. `model_ready.csv` keeps `OrderID` (entity) and `Date` (event timestamp) so it can be loaded into Feast later.
-
-## 6. Further reading
-Every script is explained line by line in [`explain/`](explain/00_START_HERE.md), including what a *rubric* is and how this project maps to it.
 
 ## Tech
 Python · pandas · NumPy · scikit-learn (KNNImputer) · SciPy · Pandera · Matplotlib · Seaborn
